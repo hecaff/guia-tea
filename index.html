@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprendizaje Conectado - Guía Práctica</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Nunito', sans-serif; background: #f5f5f5; color: #2c3e50; line-height: 1.6; }
+        .page {
+            width: 210mm; min-height: 297mm; max-width: 100%; margin: 20px auto;
+            background: white; box-shadow: 0 4px 20px rgba(0,0,0,0.1); padding: 40px;
+            position: relative; overflow: hidden; page-break-after: always;
+            display: flex; flex-direction: column;
+        }
+        @media print {
+            body { background: white; }
+            .page { margin: 0; box-shadow: none; page-break-after: always; width: 100%; }
+        }
+        @media (max-width: 768px) { .page { padding: 24px; width: 100%; } }
+        
+        /* PORTADA */
+        .cover { background: #E8F5E9; justify-content: center; align-items: center; text-align: center; }
+        .cover-illustration { font-size: 120px; margin-bottom: 20px; line-height: 1; }
+        .cover h1 { font-size: 48px; font-weight: 800; color: #1b5e20; margin-bottom: 12px; letter-spacing: -1px; }
+        .cover h2 { font-size: 22px; font-weight: 600; color: #2e7d32; margin-bottom: 40px; }
+        .cover-slogan { background: rgba(255,255,255,0.7); padding: 20px 30px; border-radius: 16px; font-size: 16px; color: #555; max-width: 80%; font-style: italic; border: 2px solid rgba(255,255,255,0.5); }
+        .cover-intro { margin-top: 40px; font-size: 15px; color: #444; max-width: 85%; text-align: left; background: rgba(255,255,255,0.6); padding: 24px; border-radius: 12px; }
+        .cover-intro p { margin-bottom: 12px; }
+        .cover-intro strong { color: #1b5e20; }
+
+        /* ÍNDICE */
+        .index-page { background: #fafafa; }
+        .index-title { font-size: 36px; font-weight: 800; text-align: center; margin-bottom: 8px; color: #333; }
+        .index-subtitle { text-align: center; color: #666; margin-bottom: 30px; font-size: 16px; }
+        .grade-block { border-radius: 20px; padding: 28px; margin-bottom: 20px; border: 3px solid rgba(255,255,255,0.8); }
+        .grade-1 { background: #FFF9C4; border-color: #FBC02D; }
+        .grade-2 { background: #B3E5FC; border-color: #0288D1; }
+        .grade-3 { background: #E1BEE7; border-color: #7B1FA2; }
+        .grade-header { font-size: 22px; font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .grade-1 .grade-header { color: #F57F17; }
+        .grade-2 .grade-header { color: #01579B; }
+        .grade-3 .grade-header { color: #4A148C; }
+        .activity-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: rgba(255,255,255,0.7); border-radius: 12px; margin-bottom: 10px; font-size: 15px; }
+        .activity-icon { font-size: 28px; width: 40px; text-align: center; }
+        .activity-text { font-weight: 600; }
+        .activity-tag { font-size: 12px; padding: 4px 10px; border-radius: 20px; margin-left: auto; font-weight: 700; white-space: nowrap; }
+        .grade-1 .activity-tag { background: #FFECB3; color: #F57F17; }
+        .grade-2 .activity-tag { background: #B3E5FC; color: #01579B; }
+        .grade-3 .activity-tag { background: #E1BEE7; color: #4A148C; }
+        .index-footer { margin-top: auto; text-align: center; font-size: 14px; color: #666; font-style: italic; padding: 16px; background: rgba(255,255,255,0.8); border-radius: 12px; border: 2px dashed #ccc; }
+
+        /* ACTIVIDADES */
+        .activity-header-bar { height: 14px; border-radius: 10px; margin: -40px -40px 30px -40px; width: calc(100% + 80px); }
+        .bar-1 { background: #FBC02D; }
+        .bar-2 { background: #0288D1; }
+        .bar-3 { background: #7B1FA2; }
+        .activity-title { font-size: 32px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 12px; }
+        .activity-subtitle { font-size: 16px; color: #666; font-style: italic; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #eee; }
+        .section-title { font-size: 18px; font-weight: 700; color: #444; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+        .materials-grid { display: flex; gap: 20px; margin-bottom: 28px; flex-wrap: wrap; }
+        .material-item { text-align: center; flex: 1; min-width: 100px; background: #f8f9fa; padding: 16px; border-radius: 16px; border: 2px solid #e0e0e0; }
+        .material-icon { font-size: 40px; margin-bottom: 8px; }
+        .material-name { font-size: 14px; font-weight: 600; color: #555; }
+        .steps-container { margin-bottom: 28px; }
+        .step { display: flex; gap: 16px; margin-bottom: 18px; align-items: flex-start; background: #fafafa; padding: 16px; border-radius: 14px; border-left: 4px solid #4CAF50; }
+        .step-number { min-width: 36px; height: 36px; background: #4CAF50; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; flex-shrink: 0; }
+        .step-content h4 { font-size: 16px; margin-bottom: 4px; color: #2c3e50; }
+        .step-content p { font-size: 14px; color: #555; }
+        .traffic-light { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: auto; }
+        .grid-span { grid-column: span 2; }
+        @media (max-width: 600px) {
+            .traffic-light { grid-template-columns: 1fr; }
+            .grid-span { grid-column: span 1; }
+        }
+        .light-box { padding: 20px; border-radius: 16px; border: 3px solid; }
+        .light-red { background: #FFEBEE; border-color: #EF5350; }
+        .light-green { background: #E8F5E9; border-color: #66BB6A; }
+        .light-header { font-weight: 800; font-size: 15px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+        .light-red .light-header { color: #C62828; }
+        .light-green .light-header { color: #2E7D32; }
+        .light-box p { font-size: 14px; color: #444; line-height: 1.5; }
+        .objective-box { background: #FFF8E1; border-left: 4px solid #FFC107; padding: 12px 16px; border-radius: 0 12px 12px 0; margin-bottom: 20px; font-size: 14px; color: #555; }
+        .objective-box strong { color: #F57F17; }
+        .page-number { position: absolute; bottom: 20px; right: 30px; font-size: 12px; color: #999; font-weight: 600; }
+
+        /* CIERRE */
+        .closing-page { background: #E8F5E9; justify-content: center; align-items: center; text-align: center; }
+        .closing-illustration { font-size: 100px; margin-bottom: 24px; }
+        .closing-text { font-size: 18px; color: #333; max-width: 85%; margin-bottom: 24px; line-height: 1.7; }
+        .closing-text strong { color: #1b5e20; font-size: 22px; display: block; margin-bottom: 12px; }
+        .cta-button { display: inline-block; background: #1b5e20; color: white; padding: 20px 40px; border-radius: 50px; font-size: 18px; font-weight: 800; text-decoration: none; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(27,94,32,0.3); border: 3px solid #2e7d32; transition: background 0.2s; }
+        .cta-button:hover { background: #2e7d32; }
+        .cta-sub { font-size: 13px; color: #555; margin-bottom: 30px; }
+        .privacy-note { font-size: 12px; color: #666; margin-top: auto; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<section class="page cover">
+    <div class="cover-illustration">👨‍👩‍👧‍👦🧩</div>
+    <h1>Aprendizaje Conectado</h1>
+    <h2>Guía Práctica de Actividades Adaptadas (1º a 3º Básico)</h2>
+    <div class="cover-slogan">
+        "Ideas en tu pantalla, acción y conexión real en casa. Actividades escolares adaptadas al perfil de tu hijo, 100% libres de pantallas."
+    </div>
+    <div class="cover-intro">
+        <p><strong>Querida mamá, querido papá:</strong></p>
+        <p>Sabemos que encontrar actividades escolares que respeten el ritmo, el perfil sensorial y el grado académico de tu hijo es un desafío diario. También sabemos que la recomendación médica actual es reducir el tiempo de pantallas, pero ¿cómo hacerlo cuando te quedas sin ideas en casa?</p>
+        <p>Esta guía es una muestra de un proyecto mayor: una aplicación diseñada para crear, en segundos, actividades personalizadas para tu hijo, utilizando elementos cotidianos y <strong>cero pantallas para el niño</strong>.</p>
+        <p><strong>🔍 ¿Cómo usar esta guía?</strong><br>
+        Cada niño con TEA tiene un perfil único. Su edad biológica no siempre coincide con su nivel de frustración o su motricidad. Revisa el índice, elige la página que creas que se adapta mejor a su momento actual y recuerda: siempre puedes <strong>bajar un nivel</strong> si notas que se complica, o <strong>subir</strong> si buscas un reto.</p>
+    </div>
+    <div class="page-number">1</div>
+</section>
+
+<section class="page index-page">
+    <h1 class="index-title">🗺️ Índice de Actividades</h1>
+    <p class="index-subtitle">El Mapa del Tesoro</p>
+    <div class="grade-block grade-1">
+        <div class="grade-header">🎒 1º BÁSICO</div>
+        <div class="activity-item">
+            <span class="activity-icon">🧷</span>
+            <span class="activity-text">Actividad 1: Las Pinzas Saltarinas</span>
+            <span class="activity-tag">Conteo y Motor</span>
+        </div>
+        <div class="activity-item">
+            <span class="activity-icon">💎</span>
+            <span class="activity-text">Actividad 2: El Tablero del Tesoro Numérico</span>
+            <span class="activity-tag">Valor Posicional</span>
+        </div>
+    </div>
+    <div class="grade-block grade-2">
+        <div class="grade-header">🏃‍♂️ 2º BÁSICO</div>
+        <div class="activity-item">
+            <span class="activity-icon">👟</span>
+            <span class="activity-text">Actividad 3: El Rally de las Sílabas</span>
+            <span class="activity-tag">Movimiento y Lectura</span>
+        </div>
+        <div class="activity-item">
+            <span class="activity-icon">🕰️</span>
+            <span class="activity-text">Actividad 4: El Espía del Tiempo</span>
+            <span class="activity-tag">Rutinas y Calma</span>
+        </div>
+    </div>
+    <div class="grade-block grade-3">
+        <div class="grade-header">🧠 3º BÁSICO</div>
+        <div class="activity-item">
+            <span class="activity-icon">🔬</span>
+            <span class="activity-text">Actividad 5: El Laboratorio de la Materia</span>
+            <span class="activity-tag">Ciencias</span>
+        </div>
+        <div class="activity-item">
+            <span class="activity-icon">⚖️</span>
+            <span class="activity-text">Actividad 6: La Balanza del Equilibrio</span>
+            <span class="activity-tag">Matemáticas</span>
+        </div>
+    </div>
+    <div class="index-footer">
+        💡 Tip para papás: Si tu hijo está agotado o frustrado, <strong>baja un nivel</strong>. Si busca un reto, <strong>sube al siguiente</strong>.
+    </div>
+    <div class="page-number">2</div>
+</section>
+
+<section class="page">
+    <div class="activity-header-bar bar-1"></div>
+    <h1 class="activity-title">🧷 Actividad 1: Las Pinzas Saltarinas</h1>
+    <p class="activity-subtitle">Enfoque: Conteo, reconocimiento de números y fuerza en los dedos.</p>
+    <div class="objective-box">
+        <strong>🎯 Objetivo:</strong> Conteo, reconocimiento de números y fuerza en los dedos (motricidad fina).
+    </div>
+    <div class="section-title">📦 Los Materiales</div>
+    <div class="materials-grid">
+        <div class="material-item"><div class="material-icon">📦</div><div class="material-name">1 caja de zapatos</div></div>
+        <div class="material-item"><div class="material-icon">🧷</div><div class="material-name">10 pinzas de ropa</div></div>
+        <div class="material-item"><div class="material-icon">🖊️</div><div class="material-name">1 plumón</div></div>
+    </div>
+    <div class="section-title">👣 El Paso a Paso</div>
+    <div class="steps-container">
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h4>📝 Prepara (Adulto)</h4>
+                <p>Escribe los números del 1 al 10, espaciados en el borde de la caja. En cada pinza, dibuja puntos negros según los números (ej. 3 puntos en la pinza del número 3).</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h4>💬 Anticipa</h4>
+                <p>Muestra la caja y di: <em>"Mira, hoy jugaremos a los números saltarinos. Primero juego yo, luego tú."</em></p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h4>🎮 ¡Acción!</h4>
+                <p>El niño debe contar los puntos de la pinza y engancharla sobre el número correcto en la caja.</p>
+            </div>
+        </div>
+    </div>
+    <div class="section-title">🚦 Semáforo de Regulación</div>
+    <div class="traffic-light">
+        <div class="light-box light-red">
+            <div class="light-header">🔴 Si se frustra (Simplificar)</div>
+            <p>Olvida los números. Pídele que enganche las pinzas libremente alrededor de la caja para celebrar el logro motor.</p>
+        </div>
+        <div class="light-box light-green">
+            <div class="light-header">🟢 Si es muy fácil (Retar)</div>
+            <p>Sube los números hasta el 20 o 30 en los bordes de la caja.</p>
+        </div>
+    </div>
+    <div class="page-number">3</div>
+</section>
+
+<section class="page">
+    <div class="activity-header-bar bar-1"></div>
+    <h1 class="activity-title">💎 Actividad 2: El Tablero del Tesoro Numérico</h1>
+    <p class="activity-subtitle">Enfoque: Comprender visualmente el concepto de Decenas y Unidades.</p>
+    <div class="objective-box">
+        <strong>🎯 Objetivo:</strong> Comprender visualmente el concepto de Decenas y Unidades (valor posicional).
+    </div>
+    <div class="section-title">📦 Los Materiales</div>
+    <div class="materials-grid">
+        <div class="material-item"><div class="material-icon">🧊</div><div class="material-name">1 cubeta de hielo (o cartón de huevos)</div></div>
+        <div class="material-item"><div class="material-icon">🫘</div><div class="material-name">Porotos o garbanzos</div></div>
+        <div class="material-item"><div class="material-icon">🖍️</div><div class="material-name">Plumón rojo y azul</div></div>
+    </div>
+    <div class="section-title">👣 El Paso a Paso</div>
+    <div class="steps-container">
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h4>📝 Prepara (Adulto)</h4>
+                <p>Pinta la mitad izquierda de la cubeta con color rojo (escribe <strong>"DECENAS"</strong>) y la mitad derecha con azul (escribe <strong>"UNIDADES"</strong>). Prepara tarjetas de papel con números (ej: 23, 15, 34).</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h4>💬 Anticipa</h4>
+                <p>Muestra la cubeta y di: <em>"Hoy buscaremos el tesoro de los números. El lado rojo son las decenas y el azul son las unidades."</em></p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h4>🎮 ¡Acción!</h4>
+                <p>Dale una tarjeta (ej: 23). El niño debe poner <strong>2 porotos</strong> en el lado rojo y <strong>3 porotos</strong> en el lado azul.</p>
+            </div>
+        </div>
+    </div>
+    <div class="section-title">🚦 Semáforo de Regulación</div>
+    <div class="traffic-light">
+        <div class="light-box light-red">
+            <div class="light-header">🔴 Si se frustra (Simplificar)</div>
+            <p>Usen solo el lado azul de las unidades para contar cantidades simples del 1 al 10 de forma táctil.</p>
+        </div>
+        <div class="light-box light-green">
+            <div class="light-header">🟢 Si es muy fácil (Retar)</div>
+            <p>Dale la tarjeta con una operación simple (ej: 20 + 5). Debe resolverla mentalmente y luego ubicar los porotos correspondientes.</p>
+        </div>
+    </div>
+    <div class="page-number">4</div>
+</section>
+
+<section class="page">
+    <div class="activity-header-bar bar-2"></div>
+    <h1 class="activity-title">🏃‍♂️ Actividad 3: El Rally de las Sílabas</h1>
+    <p class="activity-subtitle">Enfoque: Lectura, ortografía y canalización de energía a través del movimiento.</p>
+    <div class="objective-box">
+        <strong>🎯 Objetivo:</strong> Lectura, ortografía y canalización de energía a través del movimiento grueso.
+    </div>
+    <div class="section-title">📦 Los Materiales</div>
+    <div class="materials-grid">
+        <div class="material-item"><div class="material-icon">📄</div><div class="material-name">Hojas de papel</div></div>
+        <div class="material-item"><div class="material-icon">🩹</div><div class="material-name">Cinta adhesiva</div></div>
+        <div class="material-item"><div class="material-icon">🖊️</div><div class="material-name">Plumón negro</div></div>
+    </div>
+    <div class="section-title">👣 El Paso a Paso</div>
+    <div class="steps-container">
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h4>📝 Prepara (Adulto)</h4>
+                <p>Escribe palabras completas o sílabas en las hojas y pégalas en diferentes paredes de la casa (separadas entre sí).</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h4>💬 Anticipa</h4>
+                <p>Muestra una hoja y dile: <em>"Hoy jugaremos al rally. Yo digo una palabra, tú corres a tocarla. Cuando terminemos, ganamos un abrazo."</em></p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h4>🎮 ¡Acción!</h4>
+                <p>Di una palabra en voz alta (o dale una pista). El niño debe correr a toda velocidad, tocar la pared correcta y decir la palabra en voz alta.</p>
+            </div>
+        </div>
+    </div>
+    <div class="section-title">🚦 Semáforo de Regulación</div>
+    <div class="traffic-light">
+        <div class="light-box light-red">
+            <div class="light-header">🔴 Si se frustra (Simplificar)</div>
+            <p>En lugar de palabras completas, pega solo vocales o letras iniciales. Tú dices <em>"A de Avión"</em> y el niño corre hacia la letra A.</p>
+        </div>
+        <div class="light-box light-green">
+            <div class="light-header">🟢 Si busca un reto (Comprensión)</div>
+            <p>Pega una hoja que diga <strong>SÍ</strong> y otra que diga <strong>NO</strong>. Hazle preguntas locas (ej: <em>"¿Los perros vuelan y tienen plumas?"</em>) y debe correr a la pared correcta.</p>
+        </div>
+    </div>
+    <div class="page-number">5</div>
+</section>
+
+<section class="page">
+    <div class="activity-header-bar bar-2"></div>
+    <h1 class="activity-title">🕰️ Actividad 4: El Espía del Tiempo</h1>
+    <p class="activity-subtitle">Enfoque: Comprensión del reloj de agujas y estructuración de rutinas.</p>
+    <div class="objective-box">
+        <strong>🎯 Objetivo:</strong> Comprensión del reloj de agujas y estructuración de rutinas (autonomía y calma).
+    </div>
+    <div class="section-title">📦 Los Materiales</div>
+    <div class="materials-grid">
+        <div class="material-item"><div class="material-icon">🍽️</div><div class="material-name">1 plato de cartón o plástico</div></div>
+        <div class="material-item"><div class="material-icon">📎</div><div class="material-name">1 chinche mariposa</div></div>
+        <div class="material-item"><div class="material-icon">📄</div><div class="material-name">2 flechas de papel (manecillas)</div></div>
+    </div>
+    <div class="section-title">👣 El Paso a Paso</div>
+    <div class="steps-container">
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h4>📝 Prepara (Adulto)</h4>
+                <p>Arma un reloj con el plato y las manecillas móviles. Dibuja las horas del 1 al 12. Prepara tarjetas con dibujos de su rutina (comida, dormir, jugar) and la hora escrita al lado.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h4>💬 Anticipa</h4>
+                <p>Muestra el reloj y di: <em>"Hoy serás un espía del tiempo. Debes mover las manecillas para marcar la hora exacta de cada rutina."</em></p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h4>🎮 ¡Acción!</h4>
+                <p>Muestra la tarjeta de <em>"Hora de Almorzar (13:00)"</em>. El niño debe mover las manecillas reales del plato para marcar esa hora exacta.</p>
+            </div>
+        </div>
+    </div>
+    <div class="section-title">🚦 Semáforo de Regulación</div>
+    <div class="traffic-light">
+        <div class="light-box light-red">
+            <div class="light-header">🔴 Si se frustra (Simplificar)</div>
+            <p>Muevan solo la manecilla corta (de la hora) obviando los minutos por ahora.</p>
+        </div>
+        <div class="light-box light-green">
+            <div class="light-header">🟢 Si es muy fácil (Retar)</div>
+            <p>Introduce los minutos complicados (ej: las 14:30 o las 14:15) explicando el concepto de <em>"media hora"</em> o <em>"cuarto de hora"</em>.</p>
+        </div>
+    </div>
+    <div class="page-number">6</div>
+</section>
+
+<section class="page">
+    <div class="activity-header-bar bar-3"></div>
+    <h1 class="activity-title">🔬 Actividad 5: El Laboratorio de la Materia</h1>
+    <p class="activity-subtitle">Enfoque: Clasificación, pensamiento científico y exploración táctil.</p>
+    <div class="objective-box">
+        <strong>🎯 Objetivo:</strong> Clasificación, pensamiento científico y exploración táctil.
+    </div>
+    <div class="section-title">📦 Los Materiales</div>
+    <div class="materials-grid">
+        <div class="material-item"><div class="material-icon">📦</div><div class="material-name">3 cajas de zapatos (o círculos en el suelo)</div></div>
+        <div class="material-item"><div class="material-icon">🧸</div><div class="material-name">Objetos cotidianos de la casa</div></div>
+        <div class="material-item"><div class="material-icon">🏷️</div><div class="material-name">Letreros: SÓLIDO, LÍQUIDO, GASEOSO</div></div>
+    </div>
+    <div class="section-title">👣 El Paso a Paso</div>
+    <div class="steps-container">
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h4>📝 Prepara (Adulto)</h4>
+                <p>Rotula las cajas con los letreros: <strong>"SÓLIDO"</strong>, <strong>"LÍQUIDO"</strong> y <strong>"GASEOSO"</strong>. Junta objetos en una mesa (un juguete, un vaso con agua, un globo inflado, un jugo en caja).</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h4>💬 Anticipa</h4>
+                <p>Muestra los objetos y di: <em>"Hoy te conviertes en científico. Debes tomar los objetos uno por uno y clasificarlos corriendo a la caja correcta."</em></p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h4>🎮 ¡Acción!</h4>
+                <p>El niño se convierte en científico. Debe tomar los objetos de la mesa uno por uno y clasificarlos corriendo a la caja correcta.</p>
+            </div>
+        </div>
+    </div>
+    <div class="section-title">🚦 Semáforo de Regulación</div>
+    <div class="traffic-light">
+        <div class="light-box light-red">
+            <div class="light-header">🔴 Si se frustra (Simplificar)</div>
+            <p>Clasifica solo entre dos estados muy evidentes (Sólido vs. Líquido) usando elementos muy contrastantes (una piedra vs. un vaso de agua).</p>
+        </div>
+        <div class="light-box light-green">
+            <div class="light-header">🟢 Si es muy fácil (Retar)</div>
+            <p>Añade elementos "trampa" que requieran pensar críticamente o tocar texturas extrañas, como un bote de slime o gelatina (¿es sólido o líquido?).</p>
+        </div>
+    </div>
+    <div class="page-number">7</div>
+</section>
+
+<section class="page">
+    <div class="activity-header-bar bar-3"></div>
+    <h1 class="activity-title">⚖️ Actividad 6: La Balanza del Equilibrio Matemático</h1>
+    <p class="activity-subtitle">Enfoque: Introducción a las ecuaciones y resolución de problemas de forma visual.</p>
+    <div class="objective-box">
+        <strong>🎯 Objetivo:</strong> Introducción a las ecuaciones y resolución de problemas de forma visual.
+    </div>
+    <div class="section-title">📦 Los Materiales</div>
+    <div class="materials-grid">
+        <div class="material-item"><div class="material-icon">👔</div><div class="material-name">1 colgador de ropa plástico</div></div>
+        <div class="material-item"><div class="material-icon">🥤</div><div class="material-name">2 vasos plásticos idénticos</div></div>
+        <div class="material-item"><div class="material-icon">🧶</div><div class="material-name">Lana o hilo</div></div>
+        <div class="material-item"><div class="material-icon">🧱</div><div class="material-name">Piezas de Lego iguales o monedas</div></div>
+    </div>
+    <div class="section-title">👣 El Paso a Paso</div>
+    <div class="steps-container">
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h4>📝 Prepara (Adulto)</h4>
+                <p>Amarra un vaso a cada extremo de la percha para crear una balanza colgante. Cuélgala en una manilla o barra donde pueda moverse libremente.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h4>💬 Anticipa</h4>
+                <p>Muestra la balanza y di: <em>"Hoy resolveremos un misterio matemático. Debes descubrir cuántos legos faltan para que la balanza quede en equilibrio."</em></p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h4>🎮 ¡Acción!</h4>
+                <p>Plantea el misterio: <em>"En el vaso izquierdo puse 10 legos. En el derecho puse 6. ¿Cuántos legos le faltan al derecho para que la balanza quede en equilibrio?"</em> El niño debe calcular y comprobarlo metiendo piezas.</p>
+            </div>
+        </div>
+    </div>
+    <div class="section-title">🚦 Semáforo de Regulación</div>
+    <div class="traffic-light">
+        <div class="light-box light-red">
+            <div class="light-header">🔴 Si se frustra (Simplificar)</div>
+            <p>No uses números. Jueguen libremente a meter objetos en ambos lados para ver cómo sube y baja la balanza, experimentando el concepto de <em>"pesado"</em> y <em>"liviano"</em>.</p>
+        </div>
+        <div class="light-box light-green">
+            <div class="light-header">🟢 Si es muy fácil (Retar)</div>
+            <p>Plantea restas o multiplicaciones sencillas (ej: <em>"En la izquierda hay 12 legos. En la derecha hay la mitad. ¿Cuántos faltan?"</em>).</p>
+        </div>
+    </div>
+    <div class="page-number">8</div>
+</section>
+
+<section class="page closing-page">
+    <div class="closing-illustration">🏆🎉</div>
+    <div class="closing-text">
+        <strong>¿Te gustó esta forma de conectar y aprender en casa?</strong>
+        <p>Diseñar estas experiencias toma horas de planificación. No tienes por qué hacerlo solo.</p>
+        <p>Estamos construyendo una <strong>aplicación móvil</strong> que automatizará este proceso.</p>
+        <p>Tú nos dices el contenido escolar y los intereses de tu hijo (ej. dinosaurios, planetas), y la app te entregará la <strong>receta de juego perfecta en 5 minutos</strong>.</p>
+        <p><strong>Sin pantallas para él, sin estrés para ti.</strong></p>
+    </div>
+    <a href="https://wa.me/message/DKDL6YGOXI2ZG1" target="_blank" class="cta-button">🚀 QUIERO SER PARTE DE LA VERSIÓN BETA GRATUITA</a>
+    <p class="cta-sub">[ Haz clic aquí para unirte a la lista de espera vía WhatsApp ]</p>
+    <p class="privacy-note">Tu privacidad es sagrada. Solo usaremos tu contacto para avisarte cuando la app esté lista para descargar.</p>
+    <div class="page-number">9</div>
+</section>
+
+</body>
+</html>
